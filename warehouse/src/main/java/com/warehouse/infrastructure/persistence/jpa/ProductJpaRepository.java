@@ -1,6 +1,6 @@
-package com.dio.warehouse.infrastructure.persistence.jpa;
+package com.warehouse.infrastructure.persistence.jpa;
 
-import com.dio.warehouse.infrastructure.persistence.entity.ProductEntity;
+import com.warehouse.infrastructure.persistence.entity.ProductEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

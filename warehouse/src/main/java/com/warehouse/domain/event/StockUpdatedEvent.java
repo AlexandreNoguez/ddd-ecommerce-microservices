@@ -1,4 +1,4 @@
-package com.dio.warehouse.domain.event;
+package com.warehouse.domain.event;
 
 import java.time.OffsetDateTime;
 import java.util.UUID;

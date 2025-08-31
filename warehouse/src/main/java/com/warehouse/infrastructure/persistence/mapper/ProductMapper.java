@@ -1,7 +1,7 @@
-package com.dio.warehouse.infrastructure.persistence.mapper;
+package com.warehouse.infrastructure.persistence.mapper;
 
-import com.dio.warehouse.domain.model.Product;
-import com.dio.warehouse.infrastructure.persistence.entity.ProductEntity;
+import com.warehouse.domain.model.Product;
+import com.warehouse.infrastructure.persistence.entity.ProductEntity;
 
 public final class ProductMapper {
     private ProductMapper() {}

@@ -1,10 +1,10 @@
-package com.dio.warehouse.infrastructure.persistence;
+package com.warehouse.infrastructure.persistence;
 
-import com.dio.warehouse.domain.model.Product;
-import com.dio.warehouse.domain.repository.ProductRepository;
-import com.dio.warehouse.infrastructure.persistence.entity.ProductEntity;
-import com.dio.warehouse.infrastructure.persistence.jpa.ProductJpaRepository;
-import com.dio.warehouse.infrastructure.persistence.mapper.ProductMapper;
+import com.warehouse.domain.model.Product;
+import com.warehouse.domain.repository.ProductRepository;
+import com.warehouse.infrastructure.persistence.entity.ProductEntity;
+import com.warehouse.infrastructure.persistence.jpa.ProductJpaRepository;
+import com.warehouse.infrastructure.persistence.mapper.ProductMapper;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;

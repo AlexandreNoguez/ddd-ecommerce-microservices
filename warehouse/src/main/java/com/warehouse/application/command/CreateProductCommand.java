@@ -1,4 +1,4 @@
-package com.dio.warehouse.application.command;
+package com.warehouse.application.command;
 
 import java.math.BigDecimal;
 

@@ -1,7 +1,7 @@
-package com.dio.warehouse.infrastructure.messaging;
+package com.warehouse.infrastructure.messaging;
 
-import com.dio.warehouse.domain.event.StockUpdatedEvent;
-import com.dio.warehouse.infrastructure.config.RabbitConfig;
+import com.warehouse.domain.event.StockUpdatedEvent;
+import com.warehouse.infrastructure.config.RabbitMQConfig;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.stereotype.Component;
 
@@ -19,8 +19,8 @@ public class StockEventPublisher {
 
     public void publish(StockUpdatedEvent event) {
         template.convertAndSend(
-                RabbitConfig.EXCHANGE_STOCK,
-                RabbitConfig.ROUTING_STOCK_UPDATED,
+                RabbitMQConfig.EXCHANGE_STOCK,
+                RabbitMQConfig.ROUTING_STOCK_UPDATED,
                 event
         );
     }

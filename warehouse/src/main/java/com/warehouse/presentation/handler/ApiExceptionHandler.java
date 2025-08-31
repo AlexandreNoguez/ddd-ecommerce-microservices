@@ -1,4 +1,4 @@
-package com.dio.warehouse.presentation.handler;
+package com.warehouse.presentation.handler;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

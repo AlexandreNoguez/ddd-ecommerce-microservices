@@ -1,4 +1,4 @@
-package com.dio.warehouse.domain.model;
+package com.warehouse.domain.model;
 
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;

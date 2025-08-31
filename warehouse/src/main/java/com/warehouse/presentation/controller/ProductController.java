@@ -1,12 +1,12 @@
-package com.dio.warehouse.presentation.controller;
+package com.warehouse.presentation.controller;
 
-import com.dio.warehouse.application.command.CreateProductCommand;
-import com.dio.warehouse.application.command.UpdateStockCommand;
-import com.dio.warehouse.application.service.ProductCommandService;
-import com.dio.warehouse.application.service.ProductQueryService;
-import com.dio.warehouse.presentation.dto.CreateProductRequest;
-import com.dio.warehouse.presentation.dto.ProductResponse;
-import com.dio.warehouse.presentation.dto.UpdateStockRequest;
+import com.warehouse.application.command.CreateProductCommand;
+import com.warehouse.application.command.UpdateStockCommand;
+import com.warehouse.application.service.ProductCommandService;
+import com.warehouse.application.service.ProductQueryService;
+import com.warehouse.presentation.dto.CreateProductRequest;
+import com.warehouse.presentation.dto.ProductResponse;
+import com.warehouse.presentation.dto.UpdateStockRequest;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/api/products")
+@RequestMapping("/products")
 public class ProductController {
 
     private final ProductCommandService command;
@@ -32,7 +32,7 @@ public class ProductController {
         var created = command.create(new CreateProductCommand(
                 req.sku(), req.name(), req.description(), req.price(), req.quantity()
         ));
-        return ResponseEntity.created(URI.create("/api/products/" + created.getId()))
+        return ResponseEntity.created(URI.create("/products/" + created.getId()))
                 .body(ProductResponse.from(created));
     }
 

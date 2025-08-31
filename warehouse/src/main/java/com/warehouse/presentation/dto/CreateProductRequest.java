@@ -1,4 +1,4 @@
-package com.dio.warehouse.presentation.dto;
+package com.warehouse.presentation.dto;
 
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;

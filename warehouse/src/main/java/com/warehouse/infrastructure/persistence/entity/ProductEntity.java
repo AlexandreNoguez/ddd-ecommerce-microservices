@@ -1,6 +1,6 @@
-package com.dio.warehouse.infrastructure.persistence.entity;
+package com.warehouse.infrastructure.persistence.entity;
 
-import com.dio.warehouse.domain.model.ProductStatus;
+import com.warehouse.domain.model.ProductStatus;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;

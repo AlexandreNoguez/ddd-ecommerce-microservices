@@ -1,7 +1,7 @@
-package com.dio.warehouse.application.service;
+package com.warehouse.application.service;
 
-import com.dio.warehouse.domain.model.Product;
-import com.dio.warehouse.domain.repository.ProductRepository;
+import com.warehouse.domain.model.Product;
+import com.warehouse.domain.repository.ProductRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

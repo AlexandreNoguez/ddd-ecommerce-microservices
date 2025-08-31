@@ -1,11 +1,11 @@
-package com.dio.warehouse.application.service;
+package com.warehouse.application.service;
 
-import com.dio.warehouse.application.command.CreateProductCommand;
-import com.dio.warehouse.application.command.UpdateStockCommand;
-import com.dio.warehouse.domain.event.StockUpdatedEvent;
-import com.dio.warehouse.domain.model.Product;
-import com.dio.warehouse.domain.repository.ProductRepository;
-import com.dio.warehouse.infrastructure.messaging.StockEventPublisher;
+import com.warehouse.application.command.CreateProductCommand;
+import com.warehouse.application.command.UpdateStockCommand;
+import com.warehouse.domain.event.StockUpdatedEvent;
+import com.warehouse.domain.model.Product;
+import com.warehouse.domain.repository.ProductRepository;
+import com.warehouse.infrastructure.messaging.StockEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
