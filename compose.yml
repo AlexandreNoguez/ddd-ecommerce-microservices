@@ -8,8 +8,12 @@ services:
       POSTGRES_PASSWORD: admin
     ports:
       - "5432:5432"
-    networks:
-      - ecommerce-net
+    networks: [ecommerce-net]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d ecommerce"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
 
   rabbitmq:
     image: rabbitmq:3-management
@@ -17,8 +21,59 @@ services:
     ports:
       - "5672:5672"
       - "15672:15672"
-    networks:
-      - ecommerce-net
+    networks: [ecommerce-net]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  warehouse:
+    build:
+      context: ./warehouse
+      dockerfile: Dockerfile
+    container_name: ecommerce_warehouse
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      # override do application.yml para rodar em rede docker
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/ecommerce
+      SPRING_DATASOURCE_USERNAME: admin
+      SPRING_DATASOURCE_PASSWORD: admin
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_PORT: 5672
+      SERVER_PORT: 8081
+    ports:
+      - "8081:8081"
+    networks: [ecommerce-net]
+
+  storefront:
+    build:
+      context: ./storefront
+      dockerfile: Dockerfile
+    container_name: ecommerce_storefront
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      warehouse:
+        condition: service_started
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/ecommerce
+      SPRING_DATASOURCE_USERNAME: admin
+      SPRING_DATASOURCE_PASSWORD: admin
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_PORT: 5672
+      SERVER_PORT: 8082
+      # mapeia property 'warehouse.base-url' => env 'WAREHOUSE_BASE_URL'
+      WAREHOUSE_BASE_URL: http://warehouse:8081/api
+    ports:
+      - "8082:8082"
+    networks: [ecommerce-net]
 
 networks:
   ecommerce-net:
