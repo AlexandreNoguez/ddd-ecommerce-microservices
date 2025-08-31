@@ -1,9 +1,9 @@
-package com.dio.warehouse.application.service;
+package com.warehouse.application.service;
 
-import com.dio.warehouse.application.command.UpdateStockCommand;
-import com.dio.warehouse.domain.model.Product;
-import com.dio.warehouse.domain.repository.ProductRepository;
-import com.dio.warehouse.infrastructure.messaging.StockEventPublisher;
+import com.warehouse.application.command.UpdateStockCommand;
+import com.warehouse.domain.model.Product;
+import com.warehouse.domain.repository.ProductRepository;
+import com.warehouse.infrastructure.messaging.StockEventPublisher;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
