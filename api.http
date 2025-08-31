@@ -1,0 +1,105 @@
+############################################
+# Variáveis de ambiente (edite aqui)
+############################################
+@host = localhost
+@warehouse_port = 8081
+# Warehouse está com server.servlet.context-path=/api
+@base = http://{{host}}:{{warehouse_port}}/api
+@json = application/json
+
+# Defaults pros bodies (sinta-se livre p/ mudar)
+@sku = SKU-{{$randomInt 10000 99999}}
+@productName = Guitarra Elétrica
+@price = 99.99
+@quantity = 10
+@delta = -3
+############################################
+
+
+### (Opcional) Healthcheck
+# @name health
+GET {{base}}/actuator/health
+Accept: {{json}}
+
+
+
+### Listar produtos
+# @name listProducts
+GET {{base}}/products
+Accept: {{json}}
+
+
+
+### Criar um novo produto
+# @name createProduct
+POST {{base}}/products
+Content-Type: {{json}}
+
+{
+  "sku": "{{sku}}",
+  "name": "Piano Digital",
+  "description": "Descrição do produto",
+  "price": {{price}},
+  "quantity": {{quantity}}
+}
+
+
+
+### Obter detalhes do produto recém-criado
+# @name getProductById
+GET {{base}}/products/{{createProduct.response.body.id}}
+Accept: {{json}}
+
+
+
+### Atualizar um produto (PUT idempotente)
+# @name updateProduct
+PUT {{base}}/products/{{createProduct.response.body.id}}
+Content-Type: {{json}}
+
+{
+  "sku": "{{sku}}",
+  "name": "Produto Atualizado",
+  "description": "Nova descrição",
+  "price": 89.99,
+  "quantity": 15
+}
+
+
+
+### Atualizar estoque — VARIANTE A (POST /products/stock com {productId, delta})
+# Use esta se o controller expõe POST /products/stock
+# @name updateStockCommand
+POST {{base}}/products/stock
+Content-Type: {{json}}
+
+{
+  "productId": "{{createProduct.response.body.id}}",
+  "delta": {{delta}}
+}
+
+
+
+### Atualizar estoque — VARIANTE B (POST /products/{id}/stock com {delta})
+# Use esta se o controller expõe POST /products/{id}/stock
+# @name updateStockByPath
+POST {{base}}/products/{{createProduct.response.body.id}}/stock
+Content-Type: {{json}}
+
+{
+  "delta": {{delta}}
+}
+
+
+
+### Deletar o produto
+# @name deleteProduct
+DELETE {{base}}/products/{{createProduct.response.body.id}}
+Accept: {{json}}
+
+
+
+### Listar novamente para conferir
+# @name listProductsAfter
+GET {{base}}/products
+Accept: {{json}}
